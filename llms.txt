@@ -1,0 +1,10 @@
+# Slava Mostovoy — Portfolio
+
+> Решение проблем с помощью искусственного интеллекта · Техническая поддержка · Цифровое тестирование. Independent developer in Petah Tikva, Israel. AI automation, technical support, digital product testing. Clients from any country, remote.
+
+## Projects
+
+- [ResumeAI Polyglot](https://resumeai-2-uaul.onrender.com/): AI resume analysis and rewriting, 2 free credits
+- [Price Tracker](https://pricetracker-1w8.pages.dev/ru): grocery basket price comparison across Israeli supermarket chains
+- [Creative site](https://mostovoy.neocities.org/): poetry, music and creative work in Russian, Ukrainian, English and Hebrew
+- [Telegram channel](https://t.me/nauka_ii_bez_oplaty): popular science and free AI tools, in Russian
