@@ -74,6 +74,7 @@
       flex-wrap: wrap;
     }
     .lang-btn {
+      min-height: 32px;
       font-size: 0.72rem;
       font-weight: 600;
       padding: 5px 8px;
@@ -365,7 +366,7 @@
       position: absolute;
       top: 12px;
       right: 12px;
-      font-size: 0.68rem;
+      font-size: 0.75rem;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
@@ -390,7 +391,7 @@
       margin-bottom: 10px;
     }
     .tag {
-      font-size: 0.68rem;
+      font-size: 0.75rem;
       font-weight: 500;
       padding: 3px 8px;
       border-radius: 6px;
@@ -575,8 +576,10 @@
       padding-top: 8px;
     }
 
+    .nav-right .lang-switch { flex-shrink: 0; }
     @media (max-width: 900px) {
       .how-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
     }
     @media (max-width: 768px) {
       .nav-links { display: none; }
@@ -589,10 +592,11 @@
       .nav-cta { display: none; }
       .contact-item { min-width: 100%; }
       .project-footer { gap: 10px; }
-      .lang-btn { padding: 4px 7px; font-size: 0.7rem; }
+      .lang-btn { padding: 6px 8px; font-size: 0.75rem; }
     }
 
     [dir="rtl"] .project-status { right: auto; left: 12px; }
+    [dir="rtl"] .hero-arrow { display: inline-block; transform: scaleX(-1); }
   </style>
 </head>
 <body>
@@ -635,6 +639,12 @@
         </li>
       </ul>
       <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn" data-set-lang="ru" type="button" aria-pressed="false">RU</button>
+        <button class="lang-btn" data-set-lang="en" type="button" aria-pressed="false">EN</button>
+        <button class="lang-btn" data-set-lang="he" type="button" aria-pressed="false">HE</button>
+        <button class="lang-btn" data-set-lang="uk" type="button" aria-pressed="false">UK</button>
+      </div>
         <a href="#contact" class="nav-cta">
           <span data-lang="ru" class="active">Связаться</span>
           <span data-lang="en">Contact</span>
@@ -693,7 +703,7 @@
         <span data-lang="en">Projects</span>
         <span data-lang="he">פרויקטים</span>
         <span data-lang="uk">Проєкти</span>
-        →
+        <span class="hero-arrow" aria-hidden="true">→</span>
       </a>
       <a href="#contact" class="btn btn-ghost">
         <span data-lang="ru" class="active">Контакты</span>
@@ -718,7 +728,12 @@
       <span data-lang="uk">Коротко</span>
     </h2>
     <div class="about-text">
-      <p><strong>Slava Mostovoy</strong> — Решение проблем с помощью искусственного интеллекта · Техническая поддержка · Цифровое тестирование. Петах-Тиква, Израиль.</p>
+      <p>
+        <span data-lang="ru" class="active"><strong>Slava Mostovoy</strong> — Решение проблем с помощью искусственного интеллекта · Техническая поддержка · Цифровое тестирование. Петах-Тиква, Израиль.</span>
+        <span data-lang="en"><strong>Slava Mostovoy</strong> — AI-assisted problem solving · Technical support · Digital testing. Petah Tikva, Israel.</span>
+        <span data-lang="he"><strong>Slava Mostovoy</strong> — פתרון בעיות בעזרת בינה מלאכותית · תמיכה טכנית · בדיקות דיגיטליות. פתח תקווה, ישראל.</span>
+        <span data-lang="uk"><strong>Slava Mostovoy</strong> — Вирішення проблем за допомогою штучного інтелекту · Технічна підтримка · Цифрове тестування. Петах-Тіква, Ізраїль.</span>
+      </p>
       <p data-lang="ru" class="active">
         Практическое решение технических задач: исследование, ИИ-инструменты, проверка сценариев, поиск ошибок, улучшение цифровых решений.
         Опора — техподдержка (ПК, сети, смартфоны и бытовая техника) и спокойное объяснение шагов пользователям; обучение работе с LLM. Музыка и видео — дополнительный навык.
@@ -1071,7 +1086,7 @@
 
     <div class="skills-grid">
       <div class="skill-card">
-        <h3>AI tools</h3>
+        <h3><span data-lang="ru" class="active">ИИ-инструменты</span><span data-lang="en">AI tools</span><span data-lang="he">כלי AI</span><span data-lang="uk">ШІ-інструменти</span></h3>
         <p>
           <span data-lang="ru" class="active">LLM и ИИ-инструменты: постановка задач, сценарии, промпты, проверка ответов, сборка и доработка демо; обучение других работе с LLM.</span>
           <span data-lang="en">LLMs and AI tools: framing tasks, flows, prompts, validating replies, assembling and refining demos; training others to use LLMs.</span>
@@ -1080,7 +1095,7 @@
         </p>
       </div>
       <div class="skill-card">
-        <h3>Technical support</h3>
+        <h3><span data-lang="ru" class="active">Техническая поддержка</span><span data-lang="en">Technical support</span><span data-lang="he">תמיכה טכנית</span><span data-lang="uk">Технічна підтримка</span></h3>
         <p>
           <span data-lang="ru" class="active">ПК, сети, смартфоны и бытовые устройства: настройка, разбор проблем, спокойное объяснение шагов. Помощь пользователям (в т.ч. пожилым) так, чтобы они могли повторить сами — без сложного ремонта «железа».</span>
           <span data-lang="en">PCs, networks, phones and everyday devices: setup, troubleshooting, calm step-by-step explanations. Helping users (including older adults) so they can repeat the steps themselves — not complex hardware repair.</span>
@@ -1089,7 +1104,7 @@
         </p>
       </div>
       <div class="skill-card">
-        <h3>Testing &amp; troubleshooting</h3>
+        <h3><span data-lang="ru" class="active">Тестирование и поиск ошибок</span><span data-lang="en">Testing &amp; troubleshooting</span><span data-lang="he">בדיקות ופתרון תקלות</span><span data-lang="uk">Тестування та пошук помилок</span></h3>
         <p>
           <span data-lang="ru" class="active">Проверка сценариев, поиск ошибок, воспроизведение проблем, фиксация результатов и предложений по исправлению.</span>
           <span data-lang="en">Scenario checks, finding bugs, reproducing issues, recording results and fix suggestions.</span>
@@ -1098,7 +1113,7 @@
         </p>
       </div>
       <div class="skill-card">
-        <h3>Research</h3>
+        <h3><span data-lang="ru" class="active">Исследования</span><span data-lang="en">Research</span><span data-lang="he">מחקר</span><span data-lang="uk">Дослідження</span></h3>
         <p>
           <span data-lang="ru" class="active">Самостоятельный сбор информации, сравнение подходов, проверка источников, формулирование выводов.</span>
           <span data-lang="en">Independent information gathering, comparing approaches, verifying sources, drawing conclusions.</span>
@@ -1107,7 +1122,7 @@
         </p>
       </div>
       <div class="skill-card">
-        <h3>Documentation</h3>
+        <h3><span data-lang="ru" class="active">Документация</span><span data-lang="en">Documentation</span><span data-lang="he">תיעוד</span><span data-lang="uk">Документація</span></h3>
         <p>
           <span data-lang="ru" class="active">Краткое описание шагов, решений и найденных проблем; инструкции простыми словами для пользователя.</span>
           <span data-lang="en">Clear, concise steps, solutions and found issues; plain-language instructions for the user.</span>
@@ -1116,7 +1131,7 @@
         </p>
       </div>
       <div class="skill-card">
-        <h3>Music production</h3>
+        <h3><span data-lang="ru" class="active">Музыкальное производство</span><span data-lang="en">Music production</span><span data-lang="he">הפקת מוזיקה</span><span data-lang="uk">Музичне виробництво</span></h3>
         <p>
           <span data-lang="ru" class="active">Работа в FL Studio; обработка и финализация звука (iZotope Ozone); создание инструментальных композиций.</span>
           <span data-lang="en">Work in FL Studio; sound processing and mastering with iZotope Ozone; creating instrumental tracks.</span>
@@ -1125,7 +1140,7 @@
         </p>
       </div>
       <div class="skill-card">
-        <h3>Video editing</h3>
+        <h3><span data-lang="ru" class="active">Видеомонтаж</span><span data-lang="en">Video editing</span><span data-lang="he">עריכת וידאו</span><span data-lang="uk">Відеомонтаж</span></h3>
         <p>
           <span data-lang="ru" class="active">Монтаж и сборка видео; работа со звуком и музыкальным сопровождением в клипах к собственной музыке.</span>
           <span data-lang="en">Video assembly and editing; sound and music bed work in clips for my own tracks.</span>
@@ -1134,7 +1149,7 @@
         </p>
       </div>
       <div class="skill-card">
-        <h3>AI multimedia</h3>
+        <h3><span data-lang="ru" class="active">ИИ-мультимедиа</span><span data-lang="en">AI multimedia</span><span data-lang="he">מולטימדיה בעזרת AI</span><span data-lang="uk">ШІ-мультимедіа</span></h3>
         <p>
           <span data-lang="ru" class="active">Музыкально-визуальные проекты с помощью ИИ: видео на основе стихов и авторской музыки (в т.ч. Shorts).</span>
           <span data-lang="en">AI-assisted music–visual projects: videos based on poems and original music (including Shorts).</span>
@@ -1238,10 +1253,10 @@
           <span data-lang="uk">Телефон</span>
         </strong>
         <a href="tel:+972533341679">
-          <span data-lang="ru" class="active">+972533341679</span>
-          <span data-lang="en">+972533341679</span>
+          <span data-lang="ru" class="active">+972 53-334-1679</span>
+          <span data-lang="en">+972 53-334-1679</span>
           <span data-lang="he">053-334-1679</span>
-          <span data-lang="uk">+972533341679</span>
+          <span data-lang="uk">+972 53-334-1679</span>
         </a>
       </div>
       <div class="contact-item">
@@ -1269,7 +1284,12 @@
 
   <footer>
     <div class="footer-top">
-      <div>© 2026–2027 Slava Mostovoy · Обновлено: <time datetime="2027-01-02">2 января 2027</time></div>
+      <div>© 2026–2027 Slava Mostovoy ·
+        <span data-lang="ru" class="active">Обновлено: <time datetime="2027-01-02">2 января 2027</time></span>
+        <span data-lang="en">Updated: <time datetime="2027-01-02">2 January 2027</time></span>
+        <span data-lang="he">עודכן: <time datetime="2027-01-02">2 בינואר 2027</time></span>
+        <span data-lang="uk">Оновлено: <time datetime="2027-01-02">2 січня 2027</time></span>
+      </div>
       <div class="footer-links">
         <a href="#projects">
           <span data-lang="ru" class="active">Проекты</span>
@@ -1283,14 +1303,6 @@
           <span data-lang="he">יצירת קשר</span>
           <span data-lang="uk">Контакти</span>
         </a>
-      </div>
-    </div>
-    <div class="footer-lang">
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button class="lang-btn" data-set-lang="ru" type="button" aria-pressed="false">RU</button>
-        <button class="lang-btn" data-set-lang="en" type="button" aria-pressed="false">EN</button>
-        <button class="lang-btn" data-set-lang="he" type="button" aria-pressed="false">HE</button>
-        <button class="lang-btn" data-set-lang="uk" type="button" aria-pressed="false">UK</button>
       </div>
     </div>
   </footer>
